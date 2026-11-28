@@ -136,8 +136,8 @@ if ($accion === 'registro') {
     // y la base de datos tiene una restricción UNIQUE.
     if ($codigoHTTP < 200 || $codigoHTTP >= 300) {
 
-        $errorSupabase = json_decode($response, true);
-
+        $errorSupabase = json_decode($response, true);        
+               
         // Registrar el detalle técnico para revisar el problema.
         error_log(
             'Error de Supabase al registrar. HTTP ' . $codigoHTTP .
