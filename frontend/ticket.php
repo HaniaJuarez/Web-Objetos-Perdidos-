@@ -1,182 +1,321 @@
-<?php
 
-// Incluye el archivo que verifica que la sesión del usuario esté activa antes de continuar.
+<?php
 require_once '../backend/verificar_sesion.php';
-// Incluye el archivo de configuración general con las constantes del sistema (como SUPABASE_URL y SUPABASE_KEY).
 require_once '../backend/config.php';
 
-// Obtiene el identificador del ticket pasado por la URL via GET; si no existe, asigna una cadena vacía.
-$ticket =
-    $_GET['ticket'] ?? '';
-
-// Comprueba si la variable del ticket está vacía.
-if (empty($ticket)) {
-
-    // Muestra un mensaje en pantalla informando que falta el código del ticket.
-    echo "Ticket no especificado.";
-
-    // Detiene la ejecución del script.
-    exit;
-
+// Función para mostrar texto de forma segura.
+function limpiar($valor) {
+    return htmlspecialchars(
+        (string)($valor ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
+// Variables iniciales.
+$ticket = trim($_GET['ticket'] ?? '');
+$reclamacion = null;
+$error = '';
 
-// Recupera el identificador único del usuario actualmente logueado desde la sesión global PHP.
-$usuario_id =
-    $_SESSION['usuario_id'];
+// Verificar que se haya recibido el ticket.
+if ($ticket === '') {
+    $error = 'No se especificó ningún código de ticket.';
+} else {
 
+    $usuario_id = $_SESSION['usuario_id'] ?? '';
 
-// Construye la URL para consultar la API de Supabase en la tabla "reclamaciones", filtrando por el ticket y el id del usuario.
-$url =
-    SUPABASE_URL .
-    '/rest/v1/reclamaciones?' .
-    'ticket=eq.' .
-    urlencode($ticket) .
-    '&usuario_id=eq.' .
-    urlencode($usuario_id) .
-    '&select=*';
+    // Consultar únicamente la reclamación del usuario actual.
+    $url = SUPABASE_URL .
+        '/rest/v1/reclamaciones?' .
+        'ticket=eq.' . rawurlencode($ticket) .
+        '&usuario_id=eq.' . rawurlencode((string)$usuario_id) .
+        '&select=*';
 
+    $options = [
+        'http' => [
+            'method' => 'GET',
+            'timeout' => 15,
+            'ignore_errors' => true,
+            'header' =>
+                "apikey: " . SUPABASE_KEY . "\r\n" .
+                "Authorization: Bearer " . SUPABASE_KEY . "\r\n" .
+                "Content-Type: application/json\r\n"
+        ]
+    ];
 
-// Define las opciones de configuración para realizar la solicitud HTTP a la API REST.
-$options = [
+    $context = stream_context_create($options);
 
-    // Especifica la configuración propia del protocolo HTTP.
-    'http' => [
-
-        // Define que la petición será de tipo GET para consultar información.
-        'method' =>
-            'GET',
-
-        // Define las cabeceras HTTP necesarias para pasar la API key, el token Bearer de autenticación y el Content-Type JSON.
-        'header' =>
-
-            "apikey: " .
-            SUPABASE_KEY .
-            "\r\n" .
-
-            "Authorization: Bearer " .
-            SUPABASE_KEY .
-            "\r\n" .
-
-            "Content-Type: application/json\r\n"
-
-    ]
-
-];
-
-
-// Crea el recurso de contexto HTTP con las opciones antes declaradas.
-$context =
-    stream_context_create($options);
-
-
-// Realiza la petición a la API de Supabase mediante file_get_contents empleando el contexto de red configurado.
-$response =
-    file_get_contents(
+    $response = @file_get_contents(
         $url,
         false,
         $context
     );
 
+    if ($response === false) {
+        $error = 'No fue posible conectar con el servicio. Inténtalo más tarde.';
+    } else {
+        $reclamaciones = json_decode($response, true);
 
-// Transforma la respuesta en formato JSON a un arreglo asociativo de PHP.
-$reclamaciones =
-    json_decode(
-        $response,
-        true
-    );
-
-
-// Comprueba si el arreglo devuelto está vacío (si no se halló el ticket o no pertenece al usuario).
-if (empty($reclamaciones)) {
-
-    // Informa en pantalla que el ticket solicitado no existe o no se encontró.
-    echo "Ticket no encontrado.";
-
-    // Cancela la ejecución restante del script.
-    exit;
-
+        if (!is_array($reclamaciones) || empty($reclamaciones)) {
+            $error = 'El ticket no existe o no pertenece a tu cuenta.';
+        } else {
+            $reclamacion = $reclamaciones[0];
+        }
+    }
 }
 
+// Datos para mostrar.
+$estado = $reclamacion['estado'] ?? '';
+$descripcion = $reclamacion['descripcion'] ?? '';
+$codigo = $reclamacion['ticket'] ?? '';
+$fecha = $reclamacion['fecha'] ?? '';
 
-// Asigna el primer resultado obtenido a la variable de trabajo $reclamacion.
-$reclamacion =
-    $reclamaciones[0];
+$estadoClase = 'estado-pendiente';
 
+if (stripos($estado, 'aprob') !== false) {
+    $estadoClase = 'estado-aprobado';
+} elseif (
+    stripos($estado, 'rechaz') !== false ||
+    stripos($estado, 'cancel') !== false
+) {
+    $estadoClase = 'estado-rechazado';
+} elseif (
+    stripos($estado, 'cerrad') !== false
+) {
+    $estadoClase = 'estado-cerrado';
+}
 ?>
 
-<!-- Declaración del tipo de documento estándar HTML5 -->
 <!DOCTYPE html>
-<!-- Apertura de la etiqueta raíz HTML especificando el idioma español -->
 <html lang="es">
 
-<!-- Cabecera del documento donde se colocan los metadatos y título -->
 <head>
-
-    <!-- Define el conjunto de caracteres UTF-8 para permitir tildes y símbolos especiales -->
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Define el título de la página que se visualiza en la pestaña del navegador -->
-    <title>Ticket de reclamación</title>
+    <title>Ticket de reclamación | Finders</title>
 
+    <!-- Estilos Liquid Glass -->
+    <link rel="stylesheet" href="css/ticket.css">
 </head>
 
-<!-- Inicio del cuerpo visible de la página web -->
 <body>
 
-    <!-- Encabezado principal del documento HTML -->
-    <h1>
-        Ticket de reclamación
-    </h1>
+    <main class="ticket-page">
 
+        <!-- Encabezado -->
+        <header class="ticket-header">
+            <a href="index.php" class="logo">
+                <span class="logo-icon">F</span>
+                <span>Finders</span>
+            </a>
 
-    <!-- Encabezado secundario donde se imprime el código del ticket de forma segura con htmlspecialchars -->
-    <h2>
-        <?php echo htmlspecialchars($reclamacion['ticket']); ?>
-    </h2>
+            <span class="header-label">
+                Seguimiento de reclamación
+            </span>
+        </header>
 
+        <!-- Contenido principal -->
+        <section class="ticket-container">
 
-    <!-- Párrafo que despliega el estado actual de la reclamación -->
-    <p>
-        <strong>Estado:</strong>
+            <?php if ($error !== ''): ?>
 
-        <?php echo htmlspecialchars(
-            $reclamacion['estado']
-        ); ?>
+                <!-- Mensaje de error integrado al diseño -->
+                <div class="ticket-card error-card">
 
-    </p>
+                    <div class="icon-circle error-icon">
+                        !
+                    </div>
 
+                    <span class="eyebrow">Finders</span>
 
-    <!-- Párrafo que indica el título de la sección de descripción -->
-    <p>
-        <strong>Descripción:</strong>
-    </p>
+                    <h1>No se pudo consultar el ticket</h1>
 
-    <!-- Párrafo que contiene la descripción ingresada para la reclamación escapada de forma segura -->
-    <p>
-        <?php echo htmlspecialchars(
-            $reclamacion['descripcion']
-        ); ?>
-    </p>
+                    <p class="error-message">
+                        <?php echo limpiar($error); ?>
+                    </p>
 
+                    <a href="index.php" class="btn-primary">
+                        Volver al inicio
+                    </a>
 
-    <!-- Párrafo con las instrucciones orientativas para el usuario -->
-    <p>
-        Presenta este ticket al docente encargado
-        para continuar con el proceso de verificación.
-    </p>
+                </div>
 
+            <?php else: ?>
 
-    <!-- Espaciado vertical mediante un salto de línea -->
-    <br>
+                <!-- Ticket -->
+                <div class="ticket-card">
 
-    <!-- Enlace de navegación para regresar al menú principal "index.php" -->
-    <a href="index.php">
-        Volver al inicio
-    </a>
+                    <div class="ticket-top">
 
-<!-- Cierre de la sección del cuerpo -->
+                        <div class="success-icon">
+                            ✓
+                        </div>
+
+                        <span class="eyebrow">
+                            COMPROBANTE DE RECLAMACIÓN
+                        </span>
+
+                        <h1>Tu solicitud está registrada</h1>
+
+                        <p class="subtitle">
+                            Consulta los datos de tu reclamación
+                            y conserva tu código de seguimiento.
+                        </p>
+
+                    </div>
+
+                    <div class="ticket-code-box">
+
+                        <span class="field-label">
+                            CÓDIGO DE TICKET
+                        </span>
+
+                        <div class="ticket-code">
+                            <?php echo limpiar($codigo); ?>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="copy-button"
+                            onclick="copiarTicket()"
+                        >
+                            <span id="copyText">Copiar código</span>
+                        </button>
+
+                    </div>
+
+                    <div class="ticket-divider"></div>
+
+                    <div class="ticket-details">
+
+                        <div class="detail-item">
+
+                            <span class="field-label">
+                                ESTADO DE LA RECLAMACIÓN
+                            </span>
+
+                            <span class="status <?php echo limpiar($estadoClase); ?>">
+                                <?php echo limpiar($estado ?: 'Sin estado'); ?>
+                            </span>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <span class="field-label">
+                                DESCRIPCIÓN
+                            </span>
+
+                            <p class="description">
+                                <?php echo limpiar($descripcion ?: 'Sin descripción registrada.'); ?>
+                            </p>
+
+                        </div>
+
+                        <?php if ($fecha !== ''): ?>
+
+                            <div class="detail-item">
+
+                                <span class="field-label">
+                                    FECHA DE REGISTRO
+                                </span>
+
+                                <p class="detail-value">
+                                    <?php
+                                    $timestamp = strtotime($fecha);
+
+                                    echo $timestamp !== false
+                                        ? date('d/m/Y H:i', $timestamp)
+                                        : limpiar($fecha);
+                                    ?>
+                                </p>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                    <div class="ticket-notice">
+
+                        <span class="notice-icon">i</span>
+
+                        <p>
+                            Conserva este código y preséntalo al docente
+                            encargado para continuar con el proceso
+                            de verificación de tu reclamación.
+                        </p>
+
+                    </div>
+
+                    <div class="ticket-actions">
+
+                        <a href="index.php" class="btn-primary">
+                            Volver al inicio
+                        </a>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            onclick="window.print()"
+                        >
+                            Imprimir ticket
+                        </button>
+
+                    </div>
+
+                </div>
+
+            <?php endif; ?>
+
+            <footer class="ticket-footer">
+                Finders · Facultad de Ingeniería en Electrónica y Comunicaciones
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script>
+        function copiarTicket() {
+            const codigo = <?php echo json_encode($codigo); ?>;
+            const texto = document.getElementById('copyText');
+
+            if (!codigo) return;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(codigo)
+                    .then(() => {
+                        texto.textContent = '¡Código copiado!';
+                        setTimeout(() => {
+                            texto.textContent = 'Copiar código';
+                        }, 2000);
+                    })
+                    .catch(() => {
+                        texto.textContent = 'No se pudo copiar';
+                    });
+            } else {
+                const campo = document.createElement('textarea');
+                campo.value = codigo;
+                document.body.appendChild(campo);
+                campo.select();
+
+                try {
+                    document.execCommand('copy');
+                    texto.textContent = '¡Código copiado!';
+                } catch (error) {
+                    texto.textContent = 'No se pudo copiar';
+                }
+
+                document.body.removeChild(campo);
+
+                setTimeout(() => {
+                    texto.textContent = 'Copiar código';
+                }, 2000);
+            }
+        }
+    </script>
+
 </body>
-
-<!-- Cierre del documento HTML -->
 </html>

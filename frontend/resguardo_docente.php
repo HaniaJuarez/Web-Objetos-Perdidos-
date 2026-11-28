@@ -10,7 +10,7 @@ require_once '../backend/config.php';
 */
 
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'docente') {
-    echo "Acceso denegado.";
+    header('Location: login.html');
     exit;
 }
 
@@ -42,18 +42,21 @@ $context = stream_context_create($options);
 
 $response = file_get_contents($url, false, $context);
 
+$error = '';
+$objetos = [];
+
 if ($response === false) {
-    $objetos = [];
-    $error = "No se pudieron consultar los objetos en resguardo.";
+    $error = 'No se pudieron consultar los objetos en resguardo.';
 } else {
-    $objetos = json_decode($response, true);
+    $resultado = json_decode($response, true);
 
-    if (!is_array($objetos)) {
-        $objetos = [];
+    if (is_array($resultado)) {
+        $objetos = $resultado;
+    } else {
+        $error = 'La respuesta del servidor no es válida.';
     }
-
-    $error = '';
 }
+
 
 ?>
 
@@ -308,12 +311,23 @@ if ($response === false) {
                             <?php endif; ?>
 
 
-                            <a
-                                href="objeto.php?id=<?php echo urlencode($objeto['id']); ?>"
-                                class="boton-detalles"
-                            >
-                                Ver detalles
-                            </a>
+                            <div class="acciones-objeto">
+
+                                <a
+                                    href="objeto.php?id=<?php echo urlencode((string)$objeto['id']); ?>"
+                                    class="boton-detalles"
+                                >
+                                    Ver detalles
+                                </a>
+
+                                <a
+                                    href="entrega.php?id=<?php echo urlencode((string)$objeto['id']); ?>"
+                                    class="boton-entrega"
+                                >
+                                    Registrar entrega
+                                </a>
+
+                            </div>
 
                         </div>
 

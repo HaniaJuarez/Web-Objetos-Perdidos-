@@ -687,3 +687,68 @@ footer p {
         width: 100%;
     }
 }
+
+
+/* Acciones de cada objeto */
+
+.acciones-objeto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Botón registrar entrega */
+
+.boton-entrega {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        rgba(35, 115, 85, 0.95),
+        rgba(25, 85, 65, 0.95)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-entrega:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.boton-detalles {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Adaptación para pantallas pequeñas */
+
+@media (max-width: 600px) {
+
+    .acciones-objeto {
+        flex-direction: column;
+    }
+
+    .acciones-objeto a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
