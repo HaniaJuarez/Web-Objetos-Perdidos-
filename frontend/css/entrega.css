@@ -1,288 +1,386 @@
+
+/* =========================================================
+   FINDERS - REGISTRAR ENTREGA
+   Diseño Liquid Glass
+========================================================= */
+
+:root {
+    --texto: #f8fafc;
+    --texto-secundario: #cbd5e1;
+    --borde-vidrio: rgba(255, 255, 255, 0.22);
+    --cian: #a5f3fc;
+    --verde: #86efac;
+    --rojo: #fca5a5;
+}
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-
-    font-family: Arial, sans-serif;
-
-    background-color: #f5f6f8;
-
-    color: #333;
+html {
+    min-height: 100%;
 }
 
+body {
+    min-height: 100vh;
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+    color: var(--texto);
 
-/* ==============================
+    background:
+        radial-gradient(circle at 10% 10%, #263d66 0%, transparent 38%),
+        radial-gradient(circle at 90% 80%, #243b55 0%, transparent 40%),
+        linear-gradient(135deg, #0b1220, #172337, #101827);
+
+    background-attachment: fixed;
+}
+
+/* =========================================================
    ENCABEZADO
-   ============================== */
+========================================================= */
 
 .encabezado {
-    background-color: #2B2F3A;
-
-    color: white;
-
-    padding: 20px 30px;
+    width: 100%;
+    padding: 22px 6%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .encabezado-contenido {
-    max-width: 900px;
-
+    max-width: 1200px;
     margin: auto;
-
     display: flex;
-
-    justify-content: space-between;
-
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .encabezado h1 {
-    margin: 0;
-
-    font-size: 26px;
+    color: var(--texto);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
-
-/* ==============================
-   BOTÓN REGRESAR
-   ============================== */
-
 .boton-regresar {
-    color: white;
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    color: var(--texto);
+    font-size: 12px;
+    font-weight: bold;
     text-decoration: none;
-
-    background-color: #444a59;
-
-    padding: 10px 16px;
-
-    border-radius: 6px;
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    transition: 0.25s ease;
 }
 
 .boton-regresar:hover {
-    background-color: #555c6d;
+    color: var(--cian);
+    border-color: rgba(165, 243, 252, 0.50);
+    background: rgba(165, 243, 252, 0.08);
+    transform: translateY(-2px);
 }
 
-
-/* ==============================
-   CONTENEDOR
-   ============================== */
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
 
 .contenedor {
-    max-width: 900px;
-
-    margin: 35px auto;
-
+    width: 100%;
+    max-width: 850px;
+    margin: 45px auto;
     padding: 0 20px;
 }
 
-
-/* ==============================
-   TARJETA
-   ============================== */
+/* =========================================================
+   TARJETA PRINCIPAL
+========================================================= */
 
 .tarjeta {
-    background-color: white;
-
-    padding: 30px;
-
-    border-radius: 10px;
-
+    padding: 35px;
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.085);
     box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.10);
+        0 25px 70px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
 }
 
+.tarjeta h2 {
+    margin-bottom: 25px;
+    color: var(--texto);
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+}
 
-/* ==============================
-   IMAGEN
-   ============================== */
+/* =========================================================
+   FOTOGRAFÍA DEL OBJETO
+========================================================= */
 
 .imagen-objeto {
     display: block;
-
-    width: 280px;
-
-    max-width: 100%;
-
-    height: 220px;
-
+    width: 100%;
+    max-width: 350px;
+    height: 240px;
+    margin: 0 auto 25px;
     object-fit: cover;
-
-    margin: 20px auto;
-
-    border-radius: 8px;
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
-
-/* ==============================
-   INFORMACIÓN
-   ============================== */
+/* =========================================================
+   INFORMACIÓN DEL OBJETO
+========================================================= */
 
 .informacion {
-    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 25px;
 }
 
 .informacion p {
-    line-height: 1.5;
-
-    margin: 10px 0;
+    min-width: 0;
+    padding: 15px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.045);
 }
 
+.informacion strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--texto);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
 
-/* ==============================
-   ESTADO
-   ============================== */
+/* Estado */
 
 .estado {
-    display: inline-block;
-
-    background-color: #e8f5e9;
-
-    color: #2e7d32;
-
-    padding: 5px 9px;
-
-    border-radius: 5px;
+    display: inline-flex;
+    padding: 6px 12px;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid rgba(134, 239, 172, 0.30);
+    border-radius: 30px;
+    background: rgba(134, 239, 172, 0.10);
 }
 
-
-/* ==============================
-   ADVERTENCIA
-   ============================== */
+/* =========================================================
+   ADVERTENCIA DE CONFIRMACIÓN
+========================================================= */
 
 .advertencia {
-    margin-top: 25px;
-
-    padding: 18px;
-
-    background-color: #fff8e1;
-
-    border-radius: 7px;
-
-    border-left: 5px solid #f9a825;
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid rgba(253, 230, 138, 0.25);
+    border-radius: 15px;
+    background: rgba(253, 230, 138, 0.06);
 }
 
 .advertencia h3 {
-    margin-top: 0;
+    margin-bottom: 10px;
+    color: #fde68a;
+    font-size: 15px;
+    font-weight: 600;
 }
 
+.advertencia p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.8;
+}
 
-/* ==============================
+/* =========================================================
    FORMULARIO
-   ============================== */
+========================================================= */
 
-form {
+#form-entrega {
     margin-top: 25px;
 }
 
-label {
+#form-entrega label {
     display: block;
-
+    margin-bottom: 11px;
+    color: var(--texto);
+    font-size: 13px;
     font-weight: bold;
-
-    margin-bottom: 8px;
 }
 
-textarea {
+#observaciones {
     width: 100%;
-
-    padding: 12px;
-
-    border: 1px solid #ccc;
-
-    border-radius: 6px;
-
-    font-family: Arial, sans-serif;
-
+    min-height: 125px;
+    padding: 15px;
     resize: vertical;
+    outline: none;
+
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 14px;
+    background: rgba(8, 17, 32, 0.40);
+
+    transition: 0.25s ease;
 }
 
+#observaciones::placeholder {
+    color: rgba(203, 213, 225, 0.55);
+}
 
-/* ==============================
-   ACCIONES
-   ============================== */
+#observaciones:focus {
+    border-color: rgba(165, 243, 252, 0.65);
+    box-shadow: 0 0 0 3px rgba(165, 243, 252, 0.08);
+}
+
+#observaciones:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
 
 .acciones {
     display: flex;
-
     justify-content: flex-end;
-
-    gap: 10px;
-
-    margin-top: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 25px;
 }
 
 .boton-cancelar,
 .boton-confirmar {
-    border: none;
+    min-height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
 
-    padding: 11px 17px;
-
-    border-radius: 6px;
-
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
     text-decoration: none;
 
+    border-radius: 12px;
     cursor: pointer;
-
-    font-size: 15px;
+    transition: 0.25s ease;
 }
 
 .boton-cancelar {
-    background-color: #e0e0e0;
+    color: var(--texto);
+    border: 1px solid var(--borde-vidrio);
+    background: rgba(255, 255, 255, 0.07);
+}
 
-    color: #333;
+.boton-cancelar:hover {
+    color: var(--cian);
+    border-color: rgba(165, 243, 252, 0.50);
+    background: rgba(165, 243, 252, 0.08);
+    transform: translateY(-2px);
 }
 
 .boton-confirmar {
-    background-color: #2e7d32;
-
-    color: white;
+    color: #052e16;
+    border: 1px solid var(--verde);
+    background: var(--verde);
 }
 
 .boton-confirmar:hover {
-    background-color: #1b5e20;
+    background: #bbf7d0;
+    border-color: #bbf7d0;
+    box-shadow: 0 8px 22px rgba(134, 239, 172, 0.17);
+    transform: translateY(-2px);
 }
 
+.boton-confirmar:active,
+.boton-cancelar:active {
+    transform: scale(0.98);
+}
 
-/* ==============================
-   FOOTER
-   ============================== */
+/* =========================================================
+   PIE DE PÁGINA
+========================================================= */
 
 footer {
-    margin-top: 40px;
-
-    padding: 20px;
-
+    padding: 10px 20px 30px;
     text-align: center;
-
-    background-color: #2B2F3A;
-
-    color: white;
 }
 
+footer p {
+    color: rgba(203, 213, 225, 0.60);
+    font-size: 11px;
+}
 
-/* ==============================
+/* =========================================================
    RESPONSIVE
-   ============================== */
+========================================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
+
+    .encabezado {
+        padding: 18px 20px;
+    }
 
     .encabezado-contenido {
+        align-items: flex-start;
         flex-direction: column;
-
         gap: 15px;
+    }
 
-        text-align: center;
+    .encabezado h1 {
+        font-size: 20px;
+    }
+
+    .contenedor {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .tarjeta {
+        padding: 23px 17px;
+        border-radius: 20px;
+    }
+
+    .tarjeta h2 {
+        font-size: 19px;
+    }
+
+    .imagen-objeto {
+        height: 210px;
+    }
+
+    .informacion {
+        grid-template-columns: 1fr;
     }
 
     .acciones {
-        flex-direction: column;
+        flex-direction: column-reverse;
+        align-items: stretch;
     }
 
     .boton-cancelar,
     .boton-confirmar {
-        text-align: center;
+        width: 100%;
     }
-
 }
