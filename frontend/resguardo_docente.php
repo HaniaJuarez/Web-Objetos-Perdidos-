@@ -16,6 +16,17 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'docente') {
 
 /*
 |--------------------------------------------------------------------------
+| Recuperar mensaje de confirmación de entrega
+|--------------------------------------------------------------------------
+*/
+
+$mensajeEntrega = $_SESSION['mensaje_entrega'] ?? null;
+
+// Evitar que el mensaje vuelva a aparecer al actualizar la página
+unset($_SESSION['mensaje_entrega']);
+
+/*
+|--------------------------------------------------------------------------
 | Consultar objetos que están en resguardo
 |--------------------------------------------------------------------------
 */

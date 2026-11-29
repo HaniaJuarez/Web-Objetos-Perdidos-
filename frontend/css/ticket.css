@@ -1,7 +1,18 @@
 
-/* ==========================================
-   FINDERS - TICKET LIQUID GLASS
-========================================== */
+/* =========================================================
+   FINDERS - TICKET DE RECLAMACIÓN
+   Estilo Liquid Glass
+========================================================= */
+
+:root {
+    --texto: #f8fafc;
+    --texto-secundario: #cbd5e1;
+    --borde-vidrio: rgba(255, 255, 255, 0.22);
+    --fondo-vidrio: rgba(255, 255, 255, 0.08);
+    --cian: #a5f3fc;
+    --verde: #86efac;
+    --rojo: #fca5a5;
+}
 
 * {
     margin: 0;
@@ -9,109 +20,97 @@
     box-sizing: border-box;
 }
 
-:root {
-    --glass-white: rgba(255, 255, 255, 0.76);
-    --glass-border: rgba(255, 255, 255, 0.85);
-    --text-main: #252525;
-    --text-muted: #858585;
-    --accent: #292929;
-    --background: #f3f4f6;
+html {
+    min-height: 100%;
 }
 
 body {
     min-height: 100vh;
-    font-family: "Century Gothic", CenturyGothic, Arial, sans-serif;
-    color: var(--text-main);
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+    color: var(--texto);
 
     background:
-        radial-gradient(
-            circle at 15% 15%,
-            rgba(220, 225, 235, 0.8),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(230, 230, 230, 0.9),
-            transparent 35%
-        ),
-        linear-gradient(135deg, #f8f9fb, #eceef2);
+        radial-gradient(circle at 10% 10%, #263d66 0%, transparent 38%),
+        radial-gradient(circle at 90% 80%, #243b55 0%, transparent 40%),
+        linear-gradient(135deg, #0b1220, #172337, #101827);
 
     background-attachment: fixed;
 }
 
-/* CONTENEDOR GENERAL */
+/* Estructura general */
 
 .ticket-page {
     min-height: 100vh;
-    padding: 25px 7%;
+    padding: 25px 6%;
 }
-
-/* ENCABEZADO */
 
 .ticket-header {
     width: 100%;
-    max-width: 1250px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--text-main);
+    gap: 12px;
+    color: var(--texto);
     text-decoration: none;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: bold;
-    letter-spacing: -1px;
+    letter-spacing: 1px;
 }
 
 .logo-icon {
-    width: 37px;
-    height: 37px;
+    width: 42px;
+    height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: #252525;
-    color: white;
-    font-size: 19px;
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 14px;
+    color: var(--cian);
+    background: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: 23px;
 }
 
 .header-label {
-    color: var(--text-muted);
+    color: var(--texto-secundario);
     font-size: 13px;
+    letter-spacing: 1px;
 }
 
-/* CONTENIDO */
+/* Contenedor */
 
 .ticket-container {
     width: 100%;
-    max-width: 620px;
-    margin: 65px auto 25px;
+    max-width: 760px;
+    margin: 45px auto 0;
 }
-
-/* TARJETA GLASS */
 
 .ticket-card {
-    position: relative;
-    padding: 42px;
-    border-radius: 30px;
-
-    background: var(--glass-white);
-    border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-
+    width: 100%;
+    padding: 38px;
+    border: 1px solid var(--borde-vidrio);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.085);
     box-shadow:
-        0 20px 60px rgba(30, 35, 50, 0.08),
-        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        0 25px 70px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
 }
 
-/* ENCABEZADO DEL TICKET */
+/* Encabezado de la tarjeta */
 
 .ticket-top {
     text-align: center;
@@ -119,205 +118,229 @@ body {
 
 .success-icon,
 .icon-circle {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 22px;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    font-size: 27px;
+    font-size: 32px;
     font-weight: bold;
 }
 
 .success-icon {
-    background: #e9f5ed;
-    color: #338653;
+    color: var(--verde);
+    background: rgba(134, 239, 172, 0.12);
+    border: 1px solid rgba(134, 239, 172, 0.40);
+    box-shadow: 0 0 30px rgba(134, 239, 172, 0.10);
 }
 
 .eyebrow {
     display: block;
     margin-bottom: 12px;
-    color: #929292;
-    font-size: 10px;
+    color: var(--cian);
+    font-size: 11px;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
 .ticket-top h1,
 .error-card h1 {
-    font-size: 25px;
-    font-weight: 600;
-    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+    color: var(--texto);
+    font-size: 27px;
+    line-height: 1.3;
 }
 
 .subtitle {
-    max-width: 390px;
-    margin: 13px auto 0;
-    color: var(--text-muted);
-    font-size: 13px;
+    max-width: 510px;
+    margin: 0 auto;
+    color: var(--texto-secundario);
+    font-size: 14px;
     line-height: 1.7;
 }
 
-/* CÓDIGO DEL TICKET */
+/* Código del ticket */
 
 .ticket-code-box {
     margin-top: 32px;
-    padding: 24px;
+    padding: 23px;
     text-align: center;
-    border-radius: 20px;
-    background: rgba(245, 246, 248, 0.9);
-    border: 1px solid rgba(220, 222, 226, 0.7);
+    border: 1px solid rgba(165, 243, 252, 0.25);
+    border-radius: 18px;
+    background: rgba(165, 243, 252, 0.07);
 }
 
 .field-label {
     display: block;
     margin-bottom: 10px;
-    color: #929292;
+    color: var(--texto-secundario);
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.5px;
 }
 
 .ticket-code {
     overflow-wrap: anywhere;
-    color: #252525;
-    font-size: 23px;
+    color: var(--cian);
+    font-size: 22px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 .copy-button {
-    margin-top: 14px;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 20px;
-    background: #e6e7e9;
-    color: #414141;
+    margin-top: 16px;
+    padding: 9px 17px;
+    color: var(--cian);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(165, 243, 252, 0.35);
+    border-radius: 10px;
+    background: rgba(165, 243, 252, 0.08);
     cursor: pointer;
     transition: 0.25s ease;
 }
 
 .copy-button:hover {
-    background: #d9dadd;
+    color: #0b1220;
+    background: var(--cian);
+    transform: translateY(-2px);
 }
 
-/* SEPARADOR */
+/* Separador */
 
 .ticket-divider {
     height: 1px;
-    margin: 28px 0;
-    background: rgba(0, 0, 0, 0.08);
+    margin: 30px 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
 }
 
-/* INFORMACIÓN */
+/* Información */
 
 .ticket-details {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 23px;
 }
 
 .detail-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-.detail-value,
-.description {
-    color: #454545;
-    font-size: 13px;
+.detail-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.detail-item .field-label {
+    margin-bottom: 9px;
+}
+
+.description,
+.detail-value {
+    color: var(--texto);
+    font-size: 14px;
     line-height: 1.7;
-}
-
-.description {
     overflow-wrap: anywhere;
 }
 
-/* ESTADOS */
+/* Estados */
 
 .status {
     display: inline-flex;
     align-items: center;
     padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.estado-pendiente {
-    color: #986b17;
-    background: #fff3d7;
-}
-
-.estado-aprobado {
-    color: #287548;
-    background: #e2f4e8;
-}
-
-.estado-rechazado {
-    color: #a83c3c;
-    background: #fce6e6;
-}
-
-.estado-cerrado {
-    color: #536078;
-    background: #e8edf5;
-}
-
-/* AVISO */
-
-.ticket-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 30px;
-    padding: 17px;
-    border-radius: 16px;
-    background: rgba(238, 240, 244, 0.8);
-}
-
-.notice-icon {
-    min-width: 21px;
-    height: 21px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #d9dde5;
-    color: #555d6b;
+    border: 1px solid transparent;
+    border-radius: 30px;
     font-size: 12px;
     font-weight: bold;
 }
 
+.estado-pendiente {
+    color: #fde68a;
+    background: rgba(253, 230, 138, 0.10);
+    border-color: rgba(253, 230, 138, 0.30);
+}
+
+.estado-aprobado {
+    color: var(--verde);
+    background: rgba(134, 239, 172, 0.10);
+    border-color: rgba(134, 239, 172, 0.30);
+}
+
+.estado-rechazado {
+    color: var(--rojo);
+    background: rgba(252, 165, 165, 0.10);
+    border-color: rgba(252, 165, 165, 0.30);
+}
+
+.estado-cerrado {
+    color: var(--cian);
+    background: rgba(165, 243, 252, 0.10);
+    border-color: rgba(165, 243, 252, 0.30);
+}
+
+/* Aviso */
+
+.ticket-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 28px;
+    padding: 17px;
+    border: 1px solid rgba(165, 243, 252, 0.20);
+    border-radius: 14px;
+    background: rgba(165, 243, 252, 0.06);
+}
+
+.notice-icon {
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cian);
+    border: 1px solid rgba(165, 243, 252, 0.50);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+}
+
 .ticket-notice p {
-    color: #666;
-    font-size: 11px;
+    color: var(--texto-secundario);
+    font-size: 12px;
     line-height: 1.7;
 }
 
-/* BOTONES */
+/* Botones */
 
 .ticket-actions {
     display: flex;
-    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
     margin-top: 30px;
 }
 
 .btn-primary,
 .btn-secondary {
-    min-height: 45px;
-    flex: 1;
-    display: flex;
+    min-height: 44px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 15px;
-    border-radius: 14px;
+    padding: 12px 20px;
+    border-radius: 12px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -325,101 +348,115 @@ body {
 }
 
 .btn-primary {
-    border: 1px solid #252525;
-    background: #252525;
-    color: white;
+    color: #0b1220;
+    border: 1px solid var(--cian);
+    background: var(--cian);
 }
 
 .btn-primary:hover {
-    background: #444;
+    background: #cffafe;
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(165, 243, 252, 0.16);
 }
 
 .btn-secondary {
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: rgba(255, 255, 255, 0.65);
-    color: #333;
+    color: var(--texto);
+    border: 1px solid var(--borde-vidrio);
+    background: rgba(255, 255, 255, 0.07);
 }
 
 .btn-secondary:hover {
-    background: white;
+    color: var(--cian);
+    border-color: rgba(165, 243, 252, 0.50);
+    background: rgba(165, 243, 252, 0.08);
     transform: translateY(-2px);
 }
 
-/* ERROR */
+/* Tarjeta de error */
 
 .error-card {
     text-align: center;
 }
 
 .error-icon {
-    background: #fce8e8;
-    color: #b64040;
+    color: var(--rojo);
+    background: rgba(252, 165, 165, 0.10);
+    border: 1px solid rgba(252, 165, 165, 0.35);
 }
 
 .error-message {
     margin: 18px 0 25px;
-    color: #777;
-    font-size: 13px;
+    color: var(--texto-secundario);
+    font-size: 14px;
     line-height: 1.7;
 }
 
-.error-card .btn-primary {
-    max-width: 220px;
-    margin: 0 auto;
-}
-
-/* PIE DE PÁGINA */
+/* Pie de página */
 
 .ticket-footer {
-    padding: 22px 10px;
+    padding: 25px 10px;
+    color: rgba(203, 213, 225, 0.65);
     text-align: center;
-    color: #a0a0a0;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* Adaptación a celulares */
 
 @media (max-width: 600px) {
-
     .ticket-page {
-        padding: 18px;
+        padding: 15px;
+    }
+
+    .ticket-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header-label {
+        font-size: 11px;
     }
 
     .ticket-container {
-        margin-top: 40px;
+        margin-top: 25px;
     }
 
     .ticket-card {
-        padding: 28px 22px;
-        border-radius: 24px;
+        padding: 24px 18px;
+        border-radius: 20px;
     }
 
     .ticket-top h1,
     .error-card h1 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .ticket-code {
-        font-size: 19px;
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .ticket-code-box {
+        padding: 18px 12px;
     }
 
     .ticket-actions {
         flex-direction: column;
     }
 
-    .header-label {
-        font-size: 10px;
+    .ticket-actions a,
+    .ticket-actions button {
+        width: 100%;
     }
 }
 
-/* IMPRESIÓN */
+/* Impresión del comprobante */
 
 @media print {
-
     body {
-        background: white;
+        color: #111827;
+        background: #ffffff !important;
     }
 
     .ticket-page {
@@ -427,19 +464,39 @@ body {
     }
 
     .ticket-header {
-        margin-bottom: 25px;
-    }
-
-    .ticket-container {
-        max-width: 100%;
-        margin: 0;
+        border-bottom: 1px solid #cccccc;
     }
 
     .ticket-card {
-        border: 1px solid #ddd;
+        color: #111827;
+        border: 1px solid #cccccc;
+        background: #ffffff !important;
         box-shadow: none;
-        background: white;
         backdrop-filter: none;
+    }
+
+    .ticket-top h1,
+    .error-card h1,
+    .description,
+    .detail-value {
+        color: #111827;
+    }
+
+    .subtitle,
+    .ticket-notice p,
+    .field-label,
+    .ticket-footer {
+        color: #4b5563;
+    }
+
+    .ticket-code {
+        color: #0e7490;
+    }
+
+    .ticket-code-box,
+    .ticket-notice {
+        border: 1px solid #cccccc;
+        background: #f8fafc !important;
     }
 
     .copy-button,
@@ -448,4 +505,7 @@ body {
         display: none !important;
     }
 
+    .ticket-divider {
+        background: #cccccc;
+    }
 }
