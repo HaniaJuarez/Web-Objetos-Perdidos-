@@ -475,9 +475,9 @@ $_SESSION['mensaje_reporte'] = [
 
 // Determina a qué formulario debe regresar el usuario.
 if ($accion === 'perdido') {
-    $destino = '../frontend/perdido.php';
+    $destino = '../frontend/perdido.html?registro=exito&tipo=perdido';
 } else {
-    $destino = '../frontend/encontrado.php';
+    $destino = '../frontend/encontrado.html?registro=exito&tipo=encontrado';
 }
 
 // Redirige al formulario correspondiente.
