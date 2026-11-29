@@ -5,6 +5,12 @@ require_once '../backend/verificar_sesion.php';
 // Incluye el archivo de configuración con las variables globales y credenciales necesarias.
 require_once '../backend/config.php';
 
+// Recupera el mensaje de confirmación de la reclamación.
+$mensajeReclamacion = $_SESSION['mensaje_reclamacion'] ?? null;
+
+// Elimina el mensaje de la sesión para evitar que vuelva a aparecer.
+unset($_SESSION['mensaje_reclamacion']);
+
 // Obtiene el ID del objeto enviado por URL a través del método GET; si no existe, asigna una cadena vacía.
 $id = $_GET['id'] ?? '';
 // Obtiene el ID del objeto perdido asociado enviado por URL a través del método GET; si no existe, asigna una cadena vacía.
@@ -51,6 +57,8 @@ if (empty($perdido_id)) {
 
     <!-- Enlace para entrar al archivo de detalle.css y agregar el estilo de liquid glass -->
     <link rel="stylesheet" href="css/cuenta.css">
+
+    <script src="js/notificaciones.js"></script>
 
 </head>
 
@@ -123,6 +131,28 @@ if (empty($perdido_id)) {
         </section>
         
     </main>
+
+    <?php if (!empty($mensajeReclamacion)): ?>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        window.mostrarNotificacionFinders({
+
+            titulo: <?= json_encode($mensajeReclamacion['titulo']) ?>,
+
+            mensaje: <?= json_encode($mensajeReclamacion['texto']) ?>,
+
+            duracion: 4500,
+
+            redireccion: "index.php"
+
+        });
+
+    });
+    </script>
+
+<?php endif; ?>
 
 <!-- Cierre del cuerpo del documento HTML -->
 </body>
