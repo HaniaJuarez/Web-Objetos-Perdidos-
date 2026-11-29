@@ -249,3 +249,10 @@
         font-size: 17px;
     }
 }
+
+/* Ocultar iconos, tickets y botones */
+.notificacion-icono,
+.notificacion-ticket,
+.notificacion-acciones {
+    display: none !important;
+}
