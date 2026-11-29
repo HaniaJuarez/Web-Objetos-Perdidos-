@@ -452,54 +452,19 @@ if ($response_reclamacion !== false) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Mostrar mensaje de éxito
-|--------------------------------------------------------------------------
-*/
+/* ============================================================
+   MENSAJE DE CONFIRMACIÓN DE ENTREGA
+   ============================================================ */
+
+// Guarda el mensaje de confirmación en la sesión.
+$_SESSION['mensaje_entrega'] = [
+    'tipo' => 'exito',
+    'titulo' => '¡Entrega registrada!',
+    'texto' => 'El objeto ha sido entregado correctamente. Su estado ahora es Recuperado y la reclamación relacionada ha sido cerrada.'
+];
+
+// Redirige a objetos en resguardo para mostrar la notificación.
+header('Location: ../frontend/resguardo_docente.php');
+exit;
 
 ?>
-
-<!DOCTYPE html>
-
-<html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>Entrega registrada</title>
-
-</head>
-
-<body>
-
-    <h1>
-        Entrega registrada correctamente!
-    </h1>
-
-    <p>
-        El objeto ha sido marcado como
-        <strong>Recuperado</strong>.
-    </p>
-
-    <p>
-        La reclamación relacionada ha sido
-        marcada como <strong>Cerrada</strong>.
-    </p>
-
-    <br>
-
-    <a href="../frontend/resguardo_docente.php">
-        Volver a objetos en resguardo
-    </a>
-
-    <br><br>
-
-    <a href="../frontend/docente.php">
-        Volver al panel docente
-    </a>
-
-</body>
-
-</html>

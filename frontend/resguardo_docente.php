@@ -95,6 +95,12 @@ if ($response === false) {
         defer
     ></script>
 
+    <!-- Estilos de las notificaciones Liquid Glass -->
+    <link
+        rel="stylesheet"
+        href="css/notificaciones.css"
+    >
+
 </head>
 
 <body>
@@ -351,6 +357,94 @@ if ($response === false) {
         <?php endif; ?>
 
     </main>
+
+    <!-- =========================================
+     NOTIFICACIÓN DE ENTREGA
+     ========================================= -->
+
+    <div
+        id="notificacion-overlay"
+        class="notificacion-overlay"
+        aria-hidden="true"
+    >
+
+        <div class="notificacion-contenedor">
+
+            <button
+                id="notificacion-cerrar"
+                class="notificacion-cerrar"
+                type="button"
+                aria-label="Cerrar notificación"
+            >
+                &times;
+            </button>
+
+            <div
+                id="notificacion-icono"
+                class="notificacion-icono"
+            >
+                ✓
+            </div>
+
+            <h2
+                id="notificacion-titulo"
+                class="notificacion-titulo"
+            ></h2>
+
+            <p
+                id="notificacion-mensaje"
+                class="notificacion-mensaje"
+            ></p>
+
+            <div id="notificacion-ticket" hidden></div>
+
+            <div class="notificacion-acciones">
+                <a id="notificacion-enlace-ticket" hidden></a>
+                <a id="notificacion-accion" hidden></a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Carga primero el archivo JavaScript de notificaciones -->
+    <script src="js/notificaciones.js"></script>
+
+
+    <?php if (!empty($mensajeEntrega)): ?>
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Comprueba que la función de notificaciones esté disponible.
+        if (typeof window.mostrarNotificacionFinders === "function") {
+
+            // Muestra la confirmación de entrega.
+            window.mostrarNotificacionFinders({
+
+                titulo: <?= json_encode($mensajeEntrega['titulo'] ?? '¡Entrega registrada!') ?>,
+
+                mensaje: <?= json_encode($mensajeEntrega['texto'] ?? 'El objeto fue entregado correctamente.') ?>,
+
+                duracion: 4500,
+
+                // Después de la notificación, regresa al panel docente.
+                redireccion: "resguardo_docente.php"
+
+            });
+
+        } else {
+
+            console.error("No se pudo cargar el sistema de notificaciones.");
+
+        }
+
+    });
+
+    </script>
+
+    <?php endif; ?>
 
 
     <footer>
