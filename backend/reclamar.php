@@ -418,76 +418,25 @@ if (!is_array($resultado) || empty($resultado)) {
 
 
 /* =========================
-   MOSTRAR TICKET
+   MENSAJE DE RECLAMACIÓN
    ========================= */
 
+// Guarda la información de la reclamación en la sesión.
+$_SESSION['mensaje_reclamacion'] = [
+    'tipo' => 'exito',
+    'titulo' => '¡Reclamación enviada!',
+    'texto' => 'Tu solicitud se registró correctamente. Guarda tu número de ticket.',
+    'ticket' => $ticket
+];
+
+// Regresa a la misma página donde se realizó la reclamación.
+$destino = '../frontend/reclamacion.php?id=' .
+    urlencode((string)$objeto_id) .
+    '&perdido_id=' .
+    urlencode((string)$objeto_perdido_id);
+
+// Redirige al formulario.
+header('Location: ' . $destino);
+exit;
+
 ?>
-
-<!-- Declaración del tipo de documento HTML5 -->
-<!DOCTYPE html>
-<!-- Apertura del elemento raíz especificado en idioma español -->
-<html lang="es">
-
-<!-- Cabecera de la página web que contiene los metadatos y el título -->
-<head>
-
-    <!-- Establece la codificación UTF-8 para garantizar la correcta visualización de caracteres en español -->
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <!-- Define el título de la pestaña en el navegador -->
-    <title>Reclamación registrada</title>
-
-</head>
-
-<!-- Inicio del cuerpo del documento HTML -->
-<body>
-
-    <!-- Encabezado de nivel 1 con el aviso de registro exitoso -->
-    <h1>
-        Reclamación registrada
-    </h1>
-
-    <!-- Párrafo confirmatorio del registro de la solicitud -->
-    <p>
-        Tu solicitud fue registrada correctamente.
-    </p>
-
-    <!-- Encabezado secundario para la etiqueta del ticket -->
-    <h2>
-        Ticket:
-    </h2>
-
-    <!-- Encabezado principal que imprime el código del ticket escapado de forma segura -->
-    <h1>
-        <?php echo htmlspecialchars($ticket); ?>
-    </h1>
-
-    <!-- Párrafo con instrucciones sobre la conservación del ticket -->
-    <p>
-        Guarda este número para presentarlo
-        al docente encargado.
-    </p>
-
-    <!-- Enlace para ver la vista detallada del ticket enviando el código codificado en la URL -->
-    <a href="../frontend/ticket.php?ticket=<?php echo urlencode($ticket); ?>">
-        Ver ticket
-    </a>
-
-    <!-- Espaciado mediante doble salto de línea -->
-    <br><br>
-
-    <!-- Enlace para navegar de regreso a la interfaz de inicio del panel frontal -->
-    <a href="../frontend/index.php">
-        Volver al inicio
-    </a>
-
-<!-- Cierre de la sección del cuerpo -->
-</body>
-
-<!-- Cierre del documento HTML -->
-</html>

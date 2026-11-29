@@ -461,26 +461,27 @@ if (
     exit;
 }
 
-// Muestra un encabezado indicando que el objeto fue registrado correctamente
-echo "<h1>Objeto registrado correctamente</h1>";
 
-// Inicia un párrafo HTML
-echo "<p>";
+/* =========================
+   MENSAJE DE ÉXITO
+   ========================= */
 
-// Muestra el mensaje de confirmación
-echo "El objeto fue guardado en el sistema.";
+// Guarda el mensaje temporal en la sesión.
+$_SESSION['mensaje_reporte'] = [
+    'tipo' => 'exito',
+    'titulo' => '¡Reporte registrado!',
+    'texto' => 'El objeto se guardó correctamente en Finders.'
+];
 
-// Cierra el párrafo HTML
-echo "</p>";
+// Determina a qué formulario debe regresar el usuario.
+if ($accion === 'perdido') {
+    $destino = '../frontend/perdido.php';
+} else {
+    $destino = '../frontend/encontrado.php';
+}
 
-// Abre un enlace hacia la página principal
-echo '<a href="../frontend/index.php">';
+// Redirige al formulario correspondiente.
+header('Location: ' . $destino);
+exit;
 
-// Muestra el texto del enlace
-echo "Volver al inicio";
-
-// Cierra el enlace
-echo '</a>';
-
-// Finaliza el código PHP
 ?>
