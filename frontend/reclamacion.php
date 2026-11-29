@@ -58,7 +58,7 @@ if (empty($perdido_id)) {
     <!-- Enlace para entrar al archivo de detalle.css y agregar el estilo de liquid glass -->
     <link rel="stylesheet" href="css/cuenta.css">
 
-    <script src="js/notificaciones.js"></script>
+    <link rel="stylesheet" href="css/notificaciones.css">
 
 </head>
 
@@ -132,27 +132,90 @@ if (empty($perdido_id)) {
         
     </main>
 
+    <!-- =========================================
+     NOTIFICACIÓN DE RECLAMACIÓN
+     ========================================= -->
+
+    <div
+        id="notificacion-overlay"
+        class="notificacion-overlay"
+        aria-hidden="true"
+    >
+
+        <div class="notificacion-contenedor">
+
+            <!-- Botón de cierre -->
+            <button
+                id="notificacion-cerrar"
+                class="notificacion-cerrar"
+                type="button"
+                aria-label="Cerrar notificación"
+            >
+                &times;
+            </button>
+
+            <!-- Icono de notificación -->
+            <div
+                id="notificacion-icono"
+                class="notificacion-icono"
+            >
+                ✓
+            </div>
+
+            <!-- Título -->
+            <h2
+                id="notificacion-titulo"
+                class="notificacion-titulo"
+            ></h2>
+
+            <!-- Mensaje -->
+            <p
+                id="notificacion-mensaje"
+                class="notificacion-mensaje"
+            ></p>
+
+            <!-- Elementos adicionales ocultos -->
+            <div id="notificacion-ticket" hidden></div>
+
+            <div class="notificacion-acciones">
+                <a id="notificacion-enlace-ticket" hidden></a>
+                <a id="notificacion-accion" hidden></a>
+            </div>
+
+        </div>
+
+    </div>
+
     <?php if (!empty($mensajeReclamacion)): ?>
 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
 
-        window.mostrarNotificacionFinders({
+        // Comprueba que la función de notificaciones esté disponible.
+        if (typeof window.mostrarNotificacionFinders === "function") {
 
-            titulo: <?= json_encode($mensajeReclamacion['titulo']) ?>,
+            // Muestra la notificación de reclamación exitosa.
+            window.mostrarNotificacionFinders({
 
-            mensaje: <?= json_encode($mensajeReclamacion['texto']) ?>,
+                titulo: <?= json_encode($mensajeReclamacion['titulo'] ?? '¡Reclamación enviada!') ?>,
 
-            duracion: 4500,
+                mensaje: <?= json_encode($mensajeReclamacion['texto'] ?? 'Tu reclamación se registró correctamente en Finders.') ?>,
 
-            redireccion: "index.php"
+                duracion: 4500,
 
-        });
+                redireccion: "index.php"
+
+            });
+
+        }
 
     });
     </script>
 
 <?php endif; ?>
+
+<!-- Archivo JavaScript de las notificaciones -->
+<script src="js/notificaciones.js"></script>
 
 <!-- Cierre del cuerpo del documento HTML -->
 </body>
