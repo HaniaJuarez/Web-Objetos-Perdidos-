@@ -36,28 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
         enlaceTicket.hidden = true;
         botonAccion.hidden = true;
 
-        // Muestra el ticket cuando se proporciona.
-        if (configuracion.ticket) {
-
-            ticketContenedor.hidden = false;
-
-            ticketCodigo.textContent = configuracion.ticket;
-
-            enlaceTicket.href =
-                "ticket.php?ticket=" +
-                encodeURIComponent(configuracion.ticket);
-
-            enlaceTicket.hidden = false;
-        }
-
-        // Configura el botón adicional, si existe.
-        if (configuracion.boton) {
-
-            botonAccion.textContent = configuracion.boton.texto;
-            botonAccion.href = configuracion.boton.enlace;
-            botonAccion.hidden = false;
-        }
-
         overlay.classList.add("activa");
         overlay.setAttribute("aria-hidden", "false");
 
@@ -66,12 +44,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Permite configurar notificaciones que no desaparecen solas.
         if (configuracion.duracion > 0) {
-
             temporizador = setTimeout(function () {
-                cerrarNotificacion();
-            }, configuracion.duracion);
 
-        }
+                // Cierra la ventana de notificación
+                cerrarNotificacion();
+
+                // Regresa automáticamente a HOME
+                if (configuracion.redireccion) {
+                    window.location.href = configuracion.redireccion;
+                }
+
+            }, configuracion.duracion);
+        }     
+
     }
 
     function cerrarNotificacion() {
@@ -115,8 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
             configuracion = {
                 titulo: "¡Objeto reportado!",
                 mensaje: "Tu reporte de objeto perdido se registró correctamente en Finders.",
-                icono: "✓",
-                duracion: 4500
+                duracion: 4500,
+                 redireccion: "index.php"
             };
 
         } else if (tipo === "encontrado") {
@@ -124,8 +109,8 @@ document.addEventListener("DOMContentLoaded", function () {
             configuracion = {
                 titulo: "¡Objeto registrado!",
                 mensaje: "El reporte del objeto encontrado se guardó correctamente en Finders.",
-                icono: "✓",
-                duracion: 4500
+                duracion: 4500,
+                 redireccion: "index.php"
             };
 
         }
@@ -152,4 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.mostrarNotificacionFinders = mostrarNotificacion;
 
+    
 });
+
+
