@@ -19,6 +19,8 @@
     <!-- Acceso al archivo de que va dar el estilo de liquid glass -->
     <link rel="stylesheet" href="css/reportes.css">
 
+    <link rel="stylesheet" href="css/notificaciones.css">
+
 <!-- Finaliza la sección de configuración -->
 </head>
 
@@ -134,16 +136,95 @@
 
         </section>
 
-    <!-- Inicia el pie de página -->
-    <footer>
+        <!-- Inicia el pie de página -->
+        <footer>
 
-        <!-- Inicia un párrafo -->
-        <p>
-            Universidad Veracruzana - Facultad
-        </p>
+            <!-- Inicia un párrafo -->
+            <p>
+                Universidad Veracruzana - Facultad
+            </p>
 
-    <!-- Finaliza el párrafo -->
-    </footer>
+        <!-- Finaliza el párrafo -->
+        </footer>
+
+    </main>
+    <!-- =====================================
+     VENTANA EMERGENTE FINDERS
+     ===================================== -->
+
+    <div
+        class="notificacion-overlay"
+        id="notificacion-overlay"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="notificacion-titulo"
+    >
+        <div class="notificacion-contenedor">
+
+            <button
+                type="button"
+                class="notificacion-cerrar"
+                id="notificacion-cerrar"
+                aria-label="Cerrar notificación"
+            >
+                ×
+            </button>
+
+            <div
+                class="notificacion-icono"
+                id="notificacion-icono"
+            >
+                ✓
+            </div>
+
+            <h2
+                class="notificacion-titulo"
+                id="notificacion-titulo"
+            >
+                Notificación
+            </h2>
+
+            <p
+                class="notificacion-mensaje"
+                id="notificacion-mensaje"
+            ></p>
+
+            <div
+                class="notificacion-ticket"
+                id="notificacion-ticket"
+                hidden
+            >
+                <small>Número de ticket</small>
+
+                <strong id="notificacion-ticket-codigo"></strong>
+            </div>
+
+            <div class="notificacion-acciones">
+
+                <a
+                    href="#"
+                    class="notificacion-boton notificacion-boton-principal"
+                    id="notificacion-enlace-ticket"
+                    hidden
+                >
+                    Consultar ticket
+                </a>
+
+                <a
+                    href="#"
+                    class="notificacion-boton"
+                    id="notificacion-accion"
+                    hidden
+                ></a>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/notificaciones.js"></script>
+
 
 <!-- Finaliza el contenido visible de la página -->
 </body>
