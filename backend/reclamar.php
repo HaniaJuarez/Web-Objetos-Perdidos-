@@ -422,20 +422,24 @@ if (!is_array($resultado) || empty($resultado)) {
    ========================= */
 
 // Guarda la información de la reclamación en la sesión.
+/* =========================
+   MENSAJE DE RECLAMACIÓN
+   ========================= */
+
+// Guarda el mensaje de confirmación en la sesión.
 $_SESSION['mensaje_reclamacion'] = [
     'tipo' => 'exito',
     'titulo' => '¡Reclamación enviada!',
-    'texto' => 'Tu solicitud se registró correctamente. Guarda tu número de ticket.',
-    'ticket' => $ticket
+    'texto' => 'Tu reclamación se registró correctamente en Finders.'
 ];
 
-// Regresa a la misma página donde se realizó la reclamación.
+// Regresa a la página de reclamación para mostrar la notificación.
 $destino = '../frontend/reclamacion.php?id=' .
     urlencode((string)$objeto_id) .
     '&perdido_id=' .
     urlencode((string)$objeto_perdido_id);
 
-// Redirige al formulario.
+// Redirige a la página.
 header('Location: ' . $destino);
 exit;
 
