@@ -186,6 +186,9 @@ if (empty($perdido_id)) {
 
     </div>
 
+    <!-- Archivo JavaScript de las notificaciones -->
+    <script src="js/notificaciones.js"></script>
+
     <?php if (!empty($mensajeReclamacion)): ?>
 
     <script>
@@ -214,8 +217,7 @@ if (empty($perdido_id)) {
 
 <?php endif; ?>
 
-<!-- Archivo JavaScript de las notificaciones -->
-<script src="js/notificaciones.js"></script>
+
 
 <!-- Cierre del cuerpo del documento HTML -->
 </body>
