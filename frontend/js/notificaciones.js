@@ -1,4 +1,5 @@
 
+
 /* =========================================
    NOTIFICACIONES LIQUID GLASS - FINDERS
    ========================================= */
@@ -13,73 +14,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const titulo = document.getElementById("notificacion-titulo");
     const mensaje = document.getElementById("notificacion-mensaje");
-    const icono = document.getElementById("notificacion-icono");
-
-    const ticketContenedor = document.getElementById("notificacion-ticket");
-    const ticketCodigo = document.getElementById("notificacion-ticket-codigo");
-    const enlaceTicket = document.getElementById("notificacion-enlace-ticket");
-
-    const botonCerrar = document.getElementById("notificacion-cerrar");
-    const botonAccion = document.getElementById("notificacion-accion");
 
     let temporizador = null;
 
+    // Muestra la notificación y prepara el regreso a HOME.
     function mostrarNotificacion(configuracion) {
 
-        titulo.textContent = configuracion.titulo || "Notificación";
-        mensaje.textContent = configuracion.mensaje || "";
+        titulo.textContent = configuracion.titulo;
+        mensaje.textContent = configuracion.mensaje;
 
-        icono.textContent = configuracion.icono || "✓";
-
-        // Oculta los datos del ticket si no existen.
-        ticketContenedor.hidden = true;
-        enlaceTicket.hidden = true;
-        botonAccion.hidden = true;
-
+        // Muestra la ventana emergente.
         overlay.classList.add("activa");
         overlay.setAttribute("aria-hidden", "false");
 
-        // Elimina cualquier temporizador anterior.
+        // Cancela cualquier temporizador anterior.
         clearTimeout(temporizador);
 
-        // Permite configurar notificaciones que no desaparecen solas.
-        if (configuracion.duracion > 0) {
-            temporizador = setTimeout(function () {
+        // Espera el tiempo configurado.
+        temporizador = setTimeout(function () {
 
-                // Cierra la ventana de notificación
-                cerrarNotificacion();
+            // Inicia el cierre visual de la ventana.
+            overlay.classList.remove("activa");
+            overlay.setAttribute("aria-hidden", "true");
 
-                // Regresa automáticamente a HOME
-                if (configuracion.redireccion) {
-                    window.location.href = configuracion.redireccion;
-                }
+            // Espera a que termine la animación de cierre.
+            setTimeout(function () {
 
-            }, configuracion.duracion);
-        }     
+                // Regresa a HOME.
+                window.location.href = configuracion.redireccion;
 
+            }, 350);
+
+        }, configuracion.duracion);
     }
-
-    function cerrarNotificacion() {
-
-        overlay.classList.remove("activa");
-        overlay.setAttribute("aria-hidden", "true");
-
-        clearTimeout(temporizador);
-    }
-
-    // Botón para cerrar la ventana.
-    if (botonCerrar) {
-        botonCerrar.addEventListener("click", cerrarNotificacion);
-    }
-
-    // Permite cerrar al hacer clic fuera del cuadro.
-    overlay.addEventListener("click", function (evento) {
-
-        if (evento.target === overlay) {
-            cerrarNotificacion();
-        }
-
-    });
 
     // =====================================
     // DETECTAR REGISTRO DE OBJETO
@@ -88,20 +55,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const parametros = new URLSearchParams(window.location.search);
 
     const registro = parametros.get("registro");
+    const tipo = parametros.get("tipo");
 
     if (registro === "exito") {
 
-        const tipo = parametros.get("tipo");
-
-        let configuracion;
+        let configuracion = null;
 
         if (tipo === "perdido") {
 
             configuracion = {
-                titulo: "¡Objeto reportado!",
+                titulo: "¡Reporte registrado!",
                 mensaje: "Tu reporte de objeto perdido se registró correctamente en Finders.",
                 duracion: 4500,
-                 redireccion: "index.php"
+                redireccion: "index.php"
             };
 
         } else if (tipo === "encontrado") {
@@ -110,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 titulo: "¡Objeto registrado!",
                 mensaje: "El reporte del objeto encontrado se guardó correctamente en Finders.",
                 duracion: 4500,
-                 redireccion: "index.php"
+                redireccion: "index.php"
             };
 
         }
@@ -119,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrarNotificacion(configuracion);
         }
 
-        // Limpia los parámetros para evitar repetir el mensaje al actualizar.
+        // Elimina los parámetros para evitar repetir el mensaje.
         parametros.delete("registro");
         parametros.delete("tipo");
 
@@ -131,13 +97,10 @@ document.addEventListener("DOMContentLoaded", function () {
         window.history.replaceState({}, document.title, nuevaURL);
     }
 
-    // =====================================
-    // FUNCIÓN DISPONIBLE PARA OTRAS PÁGINAS
-    // =====================================
-
+    // Función disponible para otras páginas de Finders.
     window.mostrarNotificacionFinders = mostrarNotificacion;
 
-    
 });
+
 
 

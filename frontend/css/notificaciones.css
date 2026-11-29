@@ -256,3 +256,76 @@
 .notificacion-acciones {
     display: none !important;
 }
+
+/* =========================================
+   NOTIFICACIÓN SIMPLE PARA REPORTES
+   ========================================= */
+
+/* Ocultar iconos, botones y datos de ticket */
+.notificacion-icono,
+.notificacion-cerrar,
+.notificacion-ticket,
+.notificacion-acciones {
+    display: none !important;
+}
+
+/* Asegurar que el mensaje se muestre correctamente */
+.notificacion-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 8, 20, 0.55);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.notificacion-overlay.activa {
+    opacity: 1;
+    visibility: visible;
+}
+
+.notificacion-contenedor {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 30px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.17),
+        rgba(255,255,255,0.07)
+    );
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    backdrop-filter: blur(25px);
+    color: #f8fafc;
+    font-family: "Century Gothic", sans-serif;
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.35s ease;
+}
+
+.notificacion-overlay.activa .notificacion-contenedor {
+    transform: translateY(0) scale(1);
+}
+
+.notificacion-titulo {
+    margin: 0 0 12px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.notificacion-mensaje {
+    margin: 0 auto;
+    max-width: 340px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
