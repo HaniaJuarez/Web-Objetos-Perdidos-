@@ -1,16 +1,46 @@
-# Variables de entorno
-.env
 
-# Dependencias
-/vendor/
+# Archivos privados y configuraciones locales
+.env
+.env.*
+!.env.example
+
+# Configuración local de PHP
+php.ini
 
 # Archivos temporales
-*.log
 *.tmp
+*.temp
+*.log
+*.cache
 
-# Archivos del sistema
+# Archivos de respaldo
+*.bak
+*.old
+*.orig
+*.sql.bak
+
+# Archivos del sistema operativo
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Configuración de editores
+.vscode/*
+!.vscode/extensions.json
+
+# Archivos comprimidos de respaldo
+*.zip
+*.rar
+*.7z
+
+# Dependencias generadas
+vendor/
+node_modules/
+
+# Archivos de intercambio y temporales
+*.swp
+*.swo
+*~
 
 # Configuración privada del backend
 backend/config.php

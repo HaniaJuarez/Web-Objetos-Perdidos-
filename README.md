@@ -1,104 +1,212 @@
-# Objetos Perdidos - Facultad
 
-Sistema web para la gestión de objetos perdidos y encontrados de la facultad.
-Desarrollar un sistema web que permita el registro, consulta, localizacion 
-y seguimiento a objetos perdidos y encontrados dentro de la facultad
-## 1. Descripción del sistema
+# FINDERS - Sistema Web de Objetos Perdidos y Encontrados
 
-*Objeto Perdidos* es un sistema web diseñado para facilitar la gestión de objetos perdidos y encontrados dentro de un entorno universitario. Su propósito es centralizar la información relacionada con los objetos extraviados, proporcionando un espacio digital que facilite la comunicación entre los integrantes de la comunidad universitaria y contribuya a la recuperación de sus pertenencias.
+## 1. Descripción del proyecto
 
-El sistema busca reducir la dependencia de medios informales para compartir información sobre objetos extraviados, ofreciendo una plataforma accesible, organizada y con una interfaz intuitiva.
+Finders es una aplicación web desarrollada como parte del Proyecto Integrador de la Licenciatura en Ingeniería en Tecnologías Computacionales de la Universidad Veracruzana.
 
-El proyecto se desarrolla como parte de un proyecto académico de la carrera de Ingeniería en Tecnologías Computacionales de la Universidad Veracruzana.
-## 3. Características del sistema
+El sistema tiene como finalidad facilitar la gestión de objetos perdidos y encontrados dentro de la Facultad de Ingeniería en Electrónica y Comunicaciones, mediante una plataforma que permite publicar objetos, consultar reportes, gestionar reclamaciones y dar seguimiento a los artículos que se encuentran bajo resguardo.
 
-* Interfaz web para la interacción con los usuarios.
-* Organización de la información relacionada con objetos perdidos y encontrados.
-* Gestión de información mediante una base de datos.
-* Acceso a las funcionalidades del sistema de acuerdo con las características implementadas.
-* Diseño de una interfaz intuitiva y adaptable a las necesidades de los usuarios.
-* Integración de tecnologías para el desarrollo del frontend, backend y almacenamiento de información.
+La aplicación cuenta con tres tipos de usuarios: alumno, docente y administrador. Cada perfil dispone de funciones específicas de acuerdo con sus responsabilidades dentro del sistema.
+
+## 2. Objetivo general del proyecto
+
+- Desarrollar un sistema web integral para la gestión de objetos perdidos y encontrados en una facultad universitaria, que facilite la consulta de reportes, la identificación de posibles coincidencias y el seguimiento de las reclamaciones y recuperación de los artículos.
+
+## 3. Funcionalidades principales
+
+### Alumno
+- Crear una cuenta e iniciar sesión.
+- Publicar objetos perdidos o encontrados.
+- Agregar fotografías y descripciones de los objetos.
+- Consultar y buscar objetos publicados.
+- Visualizar posibles coincidencias.
+- Enviar reclamaciones de objetos encontrados.
+- Consultar el seguimiento de sus solicitudes.
+
+### Docente
+- Consultar objetos que se encuentran bajo resguardo.
+- Revisar y validar reclamaciones.
+- Gestionar la entrega de objetos.
+- Actualizar el estado de los artículos.
+- Consultar el seguimiento de los objetos.
+
+### Administrador
+- Acceder al panel administrativo.
+- Gestionar usuarios.
+- Supervisar los objetos publicados.
+- Revisar reclamaciones.
+- Consultar el historial de movimientos.
 
 ## 4. Tecnologías utilizadas
 
-* *HTML5:* estructura de las páginas web.
-* *CSS3:* diseño visual y estilos de la interfaz.
-* *JavaScript:* elementos interactivos del frontend, cuando corresponda.
-* *PHP:* procesamiento de solicitudes y lógica del lado del servidor.
-* *Supabase:* servicio utilizado para la gestión y almacenamiento de datos.
-* *Git y GitHub:* control de versiones y colaboración durante el desarrollo.
+| Tecnología | Uso |
+|---|---|
+| HTML5 | Estructura de las interfaces |
+| CSS3 | Diseño y presentación visual |
+| JavaScript | Interacciones y funcionalidades del frontend |
+| PHP | Procesamiento y lógica del backend |
+| PostgreSQL | Sistema de gestión de base de datos |
+| Supabase | Servicio de base de datos y almacenamiento |
+| Supabase Storage | Almacenamiento de fotografías |
+| Git | Control de versiones |
+| GitHub | Alojamiento y colaboración del repositorio |
+| InfinityFree | Servicio de alojamiento web |
 
-Nota: La lista debe ajustarse a las tecnologías y servicios que realmente estén implementados en el proyecto.
+## 5. Requisitos de hardware y software
 
-## 5. Requerimientos del sistema
+### Hardware
+- Computadora de escritorio o portátil.
+- Procesador y memoria suficientes para ejecutar un navegador y un entorno de desarrollo.
+- Conexión a Internet.
 
-### 5.1. Requerimientos de hardware
+### Software
+- Sistema operativo Windows, Linux o macOS.
+- Visual Studio Code.
+- PHP 8 o una versión compatible con el proyecto.
+- Navegador web actualizado.
+- Cuenta y proyecto configurado en Supabase.
+- Git para el control de versiones.
 
-* Computadora de escritorio o portátil.
-* Procesador compatible con un navegador web moderno.
-* Memoria RAM suficiente para ejecutar el sistema y las herramientas de desarrollo.
-* Conexión a Internet para acceder a los servicios remotos utilizados por la aplicación.
+## 6. Estructura del repositorio
 
-### 5.2. Requerimientos de software
+```text
+web-objetos-perdidos/
+│
+├── backend/
+│   └── Archivos PHP del servidor
+│
+├── database/
+│   └── Scripts y documentación de la base de datos
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   ├── img/
+│   └── Archivos PHP y HTML de las interfaces
+│
+├── docs/
+│   ├── manual_usuario.md
+│   ├── documentacion_tecnica.md
+│   └── arquitectura.md
+│
+├── tests/
+│   └── pruebas_funcionales.md
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-* Sistema operativo Windows, Linux o macOS.
-* Navegador web actualizado, como Google Chrome, Mozilla Firefox o Microsoft Edge.
-* Servidor web compatible con PHP para ejecutar la aplicación localmente.
-* PHP con una versión compatible con el proyecto.
-* Cuenta y proyecto configurados en Supabase, si se utilizan sus servicios remotos.
-* Git, opcional para clonar el repositorio y administrar las versiones del proyecto.
+La estructura puede contener otros archivos y subdirectorios propios del funcionamiento de la aplicación.
 
-### 5.3. Requerimientos funcionales
+## 7. Instalación del proyecto
 
-* Presentar una interfaz para acceder a las funcionalidades del sistema.
-* Organizar la información de objetos perdidos y encontrados.
-* Permitir la interacción con la información almacenada según las funciones implementadas.
-* Gestionar el acceso de los usuarios, si se encuentra habilitado el módulo de autenticación.
-* Mantener la comunicación entre la aplicación y la base de datos.
+### Paso 1. Descargar el repositorio
 
-### 5.4. Requerimientos no funcionales
+Clonar el proyecto desde GitHub mediante una terminal:
 
-* *Usabilidad:* ofrecer una interfaz clara y fácil de utilizar.
-* *Seguridad:* proteger la información y restringir el acceso a las operaciones autorizadas.
-* *Disponibilidad:* permitir el acceso al sistema cuando el servidor y los servicios asociados estén operativos.
-* *Mantenibilidad:* organizar el código para facilitar futuras modificaciones.
-* *Compatibilidad:* permitir el uso desde navegadores web modernos.
+```bash
+git clone https://github.com/HaniaJuarez/Web-Objetos-Perdidos-.git
+```
 
-## 6. Estructura del proyecto
+### Paso 2. Abrir el proyecto
 
-La organización general del repositorio contempla los siguientes componentes:
+Abrir la carpeta `web-objetos-perdidos` desde Visual Studio Code.
 
-* frontend/: archivos relacionados con la interfaz y la presentación del sistema.
-* backend/: archivos encargados de la lógica del servidor, configuración y gestión de sesiones.
-* frontend/css/: hojas de estilo utilizadas para el diseño visual.
-* frontend/js/: scripts de JavaScript, si están presentes.
-* README.md: documentación principal del proyecto.
+### Paso 3. Configurar PHP
 
-La estructura exacta puede variar según los módulos incorporados durante el desarrollo.
+Instalar PHP y verificar que se encuentre disponible desde la terminal:
 
-## 7. Instalación y ejecución
+```bash
+php -v
+```
 
-Para ejecutar el sistema en un entorno local:
+### Paso 4. Configurar Supabase
 
-1. Instalar un entorno de servidor web compatible con PHP, como XAMPP.
-2. Clonar el repositorio de GitHub o descargar sus archivos.
-3. Colocar el proyecto dentro del directorio correspondiente del servidor web.
-4. Configurar las credenciales y los parámetros de conexión con Supabase en los archivos de configuración correspondientes.
-5. Verificar que las tablas, políticas de seguridad y servicios necesarios estén configurados.
-6. Iniciar Apache desde el panel de control de XAMPP.
-7. Abrir el navegador y acceder a la ruta local correspondiente al proyecto.
+Crear o utilizar un proyecto de Supabase.
 
-*Importante:* la ruta exacta de acceso y la configuración de la base de datos dependen de la estructura actual del repositorio.
+Configurar en el archivo de conexión del backend los datos correspondientes al proyecto:
 
-## 8. Estado del proyecto
+- URL del proyecto de Supabase.
+- Clave de acceso correspondiente.
+- Configuración necesaria para las consultas a la API REST.
 
-El sistema se encuentra en desarrollo. Sus funcionalidades, interfaz y documentación se actualizan progresivamente como parte del trabajo colaborativo del equipo.
+No publicar claves privadas ni credenciales sensibles en el repositorio.
 
-## 9. Equipo de desarrollo
+### Paso 5. Configurar la base de datos
 
-Proyecto académico de la carrera de Ingeniería en Tecnologías Computacionales, Facultad de Ingeniería en Electrónica y Comunicaciones, Universidad Veracruzana.
+Verificar que el proyecto de Supabase cuente con las tablas, relaciones, políticas y demás configuraciones requeridas por Finders.
 
-## 10. Licencia
+Consultar los archivos y las instrucciones de la carpeta `database/`.
 
-La licencia del proyecto está pendiente de definición. El uso, modificación y distribución del código deberán ajustarse a la licencia que el equipo determine
-- GitHub
+### Paso 6. Ejecutar el proyecto
+
+Desde una terminal, ubicarse dentro de la carpeta `backend` y ejecutar:
+
+```bash
+php -S localhost:8000
+```
+
+Después, abrir el navegador y acceder a:
+
+```text
+http://localhost:8000/frontend/login.html
+```
+
+La dirección y el punto de entrada pueden variar según la configuración del proyecto.
+
+## 8. Configuración del entorno de desarrollo
+
+Se recomienda utilizar Visual Studio Code para editar los archivos del proyecto.
+
+El backend está desarrollado en PHP y se comunica con Supabase mediante solicitudes HTTP a su API REST.
+
+El frontend utiliza HTML, CSS y JavaScript para presentar las interfaces y permitir la interacción de los usuarios.
+
+La base de datos se administra mediante Supabase, por lo que es necesario configurar correctamente la conexión y los permisos de acceso.
+
+## 9. Ejemplo de uso
+
+1. El alumno inicia sesión en Finders.
+2. Publica un objeto perdido o encontrado, proporcionando su descripción y fotografía.
+3. El sistema permite consultar los objetos publicados y muestra posibles coincidencias.
+4. El alumno puede enviar una reclamación cuando identifica un objeto que le pertenece.
+5. El docente revisa la solicitud y determina si procede.
+6. Cuando se autoriza la entrega, se registra el cambio de estado del objeto.
+7. El administrador puede supervisar los registros y movimientos del sistema.
+
+## 10. Documentación adicional
+
+La carpeta `docs/` contiene documentación complementaria del proyecto:
+
+- `manual_usuario.md`: instrucciones para utilizar las funciones de Finders.
+- `documentacion_tecnica.md`: descripción de las tecnologías y componentes del sistema.
+- `arquitectura.md`: organización y comunicación entre los componentes de la aplicación.
+
+La carpeta `tests/` contiene la documentación de las pruebas funcionales realizadas.
+
+## 11. Control de versiones y colaboración
+
+El proyecto utiliza Git para el control de versiones y GitHub para alojar el repositorio.
+
+Se recomienda trabajar mediante ramas para organizar los cambios y utilizar commits descriptivos para identificar las modificaciones realizadas.
+
+Los cambios que se integren a la rama principal deberán revisarse mediante Pull Requests, cuando corresponda.
+
+## 12. Autores
+
+Proyecto desarrollado por estudiantes de la Licenciatura en Ingeniería en Tecnologías Computacionales de la Universidad Veracruzana.
+
+**Integrantes:**
+- Hania Emilia Aguilar Juarez
+- Isaac Jair Fajardo Hernandez
+- Milan Garcia Maldonado
+
+**Institución:**
+Universidad Veracruzana  
+Facultad de Ingeniería en Electrónica y Comunicaciones.
+
+## 13. Licencia
+
+Consultar el archivo `LICENSE` para conocer las condiciones de uso y distribución del proyecto.
